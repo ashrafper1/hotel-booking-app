@@ -1,0 +1,75 @@
+.booking-layout {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.booking-form-card {
+  flex: 2;
+  min-width: 300px;
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 36px;
+}
+
+.booking-form-card h2 {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.booking-form-card p {
+  font-size: 14px;
+  color: var(--text-2);
+  margin-bottom: 28px;
+}
+
+.form-row { display: flex; gap: 16px; }
+.form-row .form-group { flex: 1; }
+
+.booking-summary-card {
+  flex: 1;
+  min-width: 260px;
+  background: var(--surface-2);
+  border-radius: var(--radius-xl);
+  border: 1.5px solid var(--border);
+  padding: 28px;
+  height: fit-content;
+  position: sticky;
+  top: 90px;
+}
+
+.booking-summary-card h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+.summary-row:last-child { border-bottom: none; }
+.summary-row span:last-child { font-weight: 600; color: var(--text-1); }
+
+.summary-total {
+  font-size: 17px;
+  margin-top: 8px;
+}
+
+.summary-total span:last-child {
+  font-family: var(--font-serif);
+  font-size: 22px !important;
+  color: var(--accent) !important;
+}
