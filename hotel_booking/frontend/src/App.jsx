@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Navbar from './components/Navbar.jsx';
+import Footer from './components/Footer.jsx';
 
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
@@ -16,13 +17,13 @@ import MyBookingsPage from './pages/MyBookingsPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import AdminPage from './pages/AdminPage.jsx';
 
-import './App.css';
-
 function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Navbar />
+        <div className="flex flex-col min-h-screen bg-base-100 font-sans">
+          <Navbar />
+          <main className="flex-grow">
         <Routes>
           {/* Public */}
           <Route path="/" element={<HomePage />} />
@@ -51,6 +52,9 @@ function App() {
 
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
+          </main>
+          <Footer />
+        </div>
       </BrowserRouter>
     </AuthProvider>
   );

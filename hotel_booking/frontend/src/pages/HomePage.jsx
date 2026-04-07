@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import './HomePage.css';
 
 const CITIES = [
   { name: 'Mumbai', emoji: '🌊' },
@@ -24,95 +23,90 @@ const HomePage = () => {
   };
 
   return (
-    <div className="home">
-      <section className="hero">
-        <div className="hero-content">
-          <p className="hero-eyebrow">Discover extraordinary stays</p>
-          <h1 className="hero-title">
-            Find your<br />
-            <em>perfect escape</em>
+    <div className="bg-base-100 min-h-screen">
+      {/* Hero Section */}
+      <section className="relative bg-primary/10 overflow-hidden pt-20 pb-32 lg:pt-32 lg:pb-48">
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-primary/20 blur-3xl opacity-50 mix-blend-multiply"></div>
+        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 rounded-full bg-secondary/20 blur-3xl opacity-50 mix-blend-multiply"></div>
+        
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <p className="text-secondary font-bold tracking-widest uppercase mb-4 text-sm mt-4">Discover extraordinary stays</p>
+          <h1 className="text-5xl md:text-7xl font-black text-base-content mb-6 tracking-tight">
+            Find your <br/>
+            <span className="text-primary italic">perfect escape</span>
           </h1>
-          <p className="hero-sub">
+          <p className="text-lg md:text-xl text-base-content/70 max-w-2xl mx-auto mb-12">
             Handpicked hotels across India's most beautiful destinations.
           </p>
-          <form className="search-card" onSubmit={handleSearch}>
-            <div className="search-field">
-              <label>Destination</label>
-              <input
-                type="text"
-                value={location}
-                onChange={e => setLocation(e.target.value)}
-                placeholder="Where are you going?"
-              />
-            </div>
-            <div className="search-divider" />
-            <div className="search-field">
-              <label>Check In</label>
-              <input
-                type="date"
-                value={checkIn}
-                onChange={e => setCheckIn(e.target.value)}
-                min={new Date().toISOString().split('T')[0]}
-              />
-            </div>
-            <div className="search-divider" />
-            <div className="search-field">
-              <label>Check Out</label>
-              <input
-                type="date"
-                value={checkOut}
-                onChange={e => setCheckOut(e.target.value)}
-                min={checkIn || new Date().toISOString().split('T')[0]}
-              />
-            </div>
-            <div className="search-divider" />
-            <div className="search-field">
-              <label>Guests</label>
-              <select value={guests} onChange={e => setGuests(e.target.value)}>
-                {[1, 2, 3, 4].map(n => (
-                  <option key={n} value={n}>{n} Guest{n > 1 ? 's' : ''}</option>
-                ))}
-              </select>
-            </div>
-            <button type="submit" className="search-btn">Search</button>
-          </form>
-        </div>
-        <div className="hero-decoration">
-          <div className="deco-circle deco-1" />
-          <div className="deco-circle deco-2" />
-          <div className="deco-circle deco-3" />
+
+          {/* Search Card */}
+          <div className="absolute left-1/2 transform -translate-x-1/2 -bottom-24 w-full px-4 max-w-5xl z-20">
+            <form onSubmit={handleSearch} className="bg-base-100 p-6 rounded-3xl shadow-xl border border-base-200 flex flex-col md:flex-row items-center gap-4">
+              <div className="form-control w-full">
+                <label className="label py-1"><span className="label-text font-bold text-xs uppercase text-base-content/60">Destination</span></label>
+                <input type="text" value={location} onChange={e => setLocation(e.target.value)} placeholder="Where are you going?" className="input input-ghost w-full font-semibold px-2 focus:bg-base-200 translation-colors" />
+              </div>
+              <div className="hidden md:block w-px h-12 bg-base-300"></div>
+              <div className="form-control w-full">
+                <label className="label py-1"><span className="label-text font-bold text-xs uppercase text-base-content/60">Check In</span></label>
+                <input type="date" value={checkIn} onChange={e => setCheckIn(e.target.value)} min={new Date().toISOString().split('T')[0]} className="input input-ghost w-full font-semibold px-2 focus:bg-base-200" />
+              </div>
+              <div className="hidden md:block w-px h-12 bg-base-300"></div>
+              <div className="form-control w-full">
+                <label className="label py-1"><span className="label-text font-bold text-xs uppercase text-base-content/60">Check Out</span></label>
+                <input type="date" value={checkOut} onChange={e => setCheckOut(e.target.value)} min={checkIn || new Date().toISOString().split('T')[0]} className="input input-ghost w-full font-semibold px-2 focus:bg-base-200" />
+              </div>
+              <div className="hidden md:block w-px h-12 bg-base-300"></div>
+              <div className="form-control w-full">
+                <label className="label py-1"><span className="label-text font-bold text-xs uppercase text-base-content/60">Guests</span></label>
+                <select value={guests} onChange={e => setGuests(e.target.value)} className="select select-ghost w-full font-semibold px-2 focus:bg-base-200">
+                  {[1, 2, 3, 4].map(n => <option key={n} value={n}>{n} Guest{n > 1 ? 's' : ''}</option>)}
+                </select>
+              </div>
+              <button type="submit" className="btn btn-primary btn-lg rounded-full w-full md:w-auto px-8 md:ml-4 shadow-primary/30 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                Search
+              </button>
+            </form>
+          </div>
         </div>
       </section>
 
-      <div className="page-container">
-        <div style={{ marginBottom: 48 }}>
-          <h2 className="section-title">Popular destinations</h2>
-          <p className="section-subtitle">Explore our most loved cities across India</p>
-          <div className="cities-grid">
+      <div className="container mx-auto px-4 mt-36 mb-24">
+        {/* Popular Destinations */}
+        <div className="mb-20">
+          <div className="text-center md:text-left mb-10">
+            <h2 className="text-3xl font-bold text-base-content mb-2">Popular destinations</h2>
+            <p className="text-base-content/60">Explore our most loved cities across India</p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {CITIES.map(city => (
-              <div
-                key={city.name}
-                className="city-card"
+              <div 
+                key={city.name} 
                 onClick={() => navigate(`/hotels?location=${city.name}`)}
+                className="card bg-base-200 hover:bg-primary hover:text-primary-content hover:-translate-y-1 hover:shadow-lg transition-all duration-300 cursor-pointer shadow-sm group"
               >
-                <div className="city-emoji">{city.emoji}</div>
-                <span className="city-name">{city.name}</span>
-                <span className="city-arrow">→</span>
+                <div className="card-body p-6 flex flex-col items-center justify-center text-center gap-2">
+                  <div className="text-4xl mb-1 group-hover:scale-110 transition-transform">{city.emoji}</div>
+                  <span className="font-bold">{city.name}</span>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="features-row">
+        {/* Features */}
+        <div className="grid md:grid-cols-3 gap-8 py-10 border-t border-base-200">
           {[
-            { icon: '✦', title: 'Curated hotels', desc: 'Every property hand-selected for quality and experience' },
-            { icon: '◈', title: 'Best prices', desc: 'Transparent pricing with no hidden fees or surprises' },
-            { icon: '❋', title: 'Easy booking', desc: 'Book in minutes, cancel anytime with full flexibility' },
+            { icon: <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>, title: 'Curated hotels', desc: 'Every property hand-selected for quality and experience' },
+            { icon: <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>, title: 'Best prices', desc: 'Transparent pricing with no hidden fees or surprises' },
+            { icon: <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>, title: 'Easy booking', desc: 'Book in minutes, cancel anytime with full flexibility' },
           ].map(f => (
-            <div key={f.title} className="feature-item">
-              <div className="feature-icon">{f.icon}</div>
-              <h3 className="feature-title">{f.title}</h3>
-              <p className="feature-desc">{f.desc}</p>
+            <div key={f.title} className="flex flex-col items-center md:items-start text-center md:text-left gap-4">
+              <div className="w-16 h-16 rounded-2xl bg-secondary/10 text-secondary flex items-center justify-center mb-2">
+                {f.icon}
+              </div>
+              <h3 className="text-xl font-bold text-base-content">{f.title}</h3>
+              <p className="text-base-content/70">{f.desc}</p>
             </div>
           ))}
         </div>

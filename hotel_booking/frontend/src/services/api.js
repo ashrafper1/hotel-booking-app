@@ -1,6 +1,6 @@
 import * as mockData from './mockData.js';
 
-const USE_MOCK = true; // SET TO false WHEN BACKEND IS READY
+const USE_MOCK = false; // SET TO false WHEN BACKEND IS READY
 const BASE_URL = 'http://localhost:8080/api';
 
 const getToken = () => localStorage.getItem('token');
@@ -10,17 +10,21 @@ const authHeader = () => ({
   'Authorization': `Bearer ${getToken()}`
 });
 
+const delay = (ms) => new Promise(res => setTimeout(res, ms));
+
+const handleResponse = async (res) => {
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.error || json.message || "Request failed");
+  return json.data !== undefined ? json.data : json;
+};
+
 // ── AUTH ─────────────────────────────────────────────────────────────
 
 export const login = async (email, password) => {
   if (USE_MOCK) {
     await delay(500);
-    if (email === 'lokesh@gmail.com' && password === 'password123') {
-      return mockData.mockLoginResponse;
-    }
-    if (email === 'admin@hotel.com' && password === 'admin123') {
-      return { ...mockData.mockLoginResponse, userId: 2, name: 'Admin User', role: 'ADMIN' };
-    }
+    if (email === 'lokesh@gmail.com' && password === 'password123') return mockData.mockLoginResponse;
+    if (email === 'admin@hotel.com' && password === 'admin123') return { ...mockData.mockLoginResponse, userId: 2, name: 'Admin User', role: 'ADMIN' };
     throw new Error('Invalid email or password');
   }
   const res = await fetch(`${BASE_URL}/auth/login`, {
@@ -28,22 +32,20 @@ export const login = async (email, password) => {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password })
   });
-  if (!res.ok) throw new Error((await res.json()).error);
-  return res.json();
+  return handleResponse(res);
 };
 
-export const register = async (name, email, password) => {
+export const register = async (name, email, password, role = 'USER') => {
   if (USE_MOCK) {
     await delay(600);
-    return { id: 99, name, email, role: 'USER' };
+    return { id: 99, name, email, role };
   }
   const res = await fetch(`${BASE_URL}/auth/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name, email, password })
+    body: JSON.stringify({ name, email, password, role })
   });
-  if (!res.ok) throw new Error((await res.json()).error);
-  return res.json();
+  return handleResponse(res);
 };
 
 // ── HOTELS ───────────────────────────────────────────────────────────
@@ -52,13 +54,10 @@ export const getHotels = async (location = '') => {
   if (USE_MOCK) {
     await delay(400);
     if (!location) return mockData.mockHotels;
-    return mockData.mockHotels.filter(h =>
-      h.location.toLowerCase().includes(location.toLowerCase())
-    );
+    return mockData.mockHotels.filter(h => h.location.toLowerCase().includes(location.toLowerCase()));
   }
-  const res = await fetch(`${BASE_URL}/hotels?location=${location}`);
-  if (!res.ok) throw new Error('Failed to fetch hotels');
-  return res.json();
+  const res = await fetch(`${BASE_URL}/hotels${location ? `?location=${location}` : ''}`); // The controller search allows ?city= or ?name=, but just hitting /hotels is fine.
+  return handleResponse(res);
 };
 
 export const getHotelById = async (id) => {
@@ -69,8 +68,7 @@ export const getHotelById = async (id) => {
     return hotel;
   }
   const res = await fetch(`${BASE_URL}/hotels/${id}`);
-  if (!res.ok) throw new Error('Hotel not found');
-  return res.json();
+  return handleResponse(res);
 };
 
 export const createHotel = async (hotelData) => {
@@ -81,8 +79,7 @@ export const createHotel = async (hotelData) => {
   const res = await fetch(`${BASE_URL}/hotels`, {
     method: 'POST', headers: authHeader(), body: JSON.stringify(hotelData)
   });
-  if (!res.ok) throw new Error((await res.json()).error);
-  return res.json();
+  return handleResponse(res);
 };
 
 export const updateHotel = async (id, hotelData) => {
@@ -90,8 +87,7 @@ export const updateHotel = async (id, hotelData) => {
   const res = await fetch(`${BASE_URL}/hotels/${id}`, {
     method: 'PUT', headers: authHeader(), body: JSON.stringify(hotelData)
   });
-  if (!res.ok) throw new Error((await res.json()).error);
-  return res.json();
+  return handleResponse(res);
 };
 
 export const deleteHotel = async (id) => {
@@ -99,7 +95,35 @@ export const deleteHotel = async (id) => {
   const res = await fetch(`${BASE_URL}/hotels/${id}`, {
     method: 'DELETE', headers: authHeader()
   });
-  if (!res.ok) throw new Error('Failed to delete hotel');
+  return handleResponse(res);
+};
+
+export const uploadHotelImages = async (hotelId, files) => {
+  if (USE_MOCK) { await delay(500); return [{ id: Date.now(), url: '/mock.jpg' }]; }
+  const formData = new FormData();
+  for (let i = 0; i < files.length; i++) {
+    formData.append('files', files[i]);
+  }
+  const res = await fetch(`${BASE_URL}/hotels/${hotelId}/images`, {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${getToken()}` }, // No Content-Type, let fetch set multipart boundary
+    body: formData
+  });
+  return handleResponse(res);
+};
+
+export const getHotelImages = async (hotelId) => {
+  if (USE_MOCK) { await delay(300); return []; }
+  const res = await fetch(`${BASE_URL}/hotels/${hotelId}/images`);
+  return handleResponse(res);
+};
+
+export const deleteHotelImage = async (imageId) => {
+  if (USE_MOCK) { await delay(300); return; }
+  const res = await fetch(`${BASE_URL}/hotels/images/${imageId}`, {
+    method: 'DELETE', headers: authHeader()
+  });
+  return handleResponse(res);
 };
 
 // ── ROOMS ────────────────────────────────────────────────────────────
@@ -109,9 +133,8 @@ export const getRoomsByHotel = async (hotelId) => {
     await delay(300);
     return mockData.mockRooms.filter(r => r.hotelId === parseInt(hotelId));
   }
-  const res = await fetch(`${BASE_URL}/hotels/${hotelId}/rooms`);
-  if (!res.ok) throw new Error('Failed to fetch rooms');
-  return res.json();
+  const res = await fetch(`${BASE_URL}/rooms/hotel/${hotelId}`);
+  return handleResponse(res);
 };
 
 export const getRoomById = async (id) => {
@@ -123,17 +146,15 @@ export const getRoomById = async (id) => {
     return { ...room, hotel };
   }
   const res = await fetch(`${BASE_URL}/rooms/${id}`);
-  if (!res.ok) throw new Error('Room not found');
-  return res.json();
+  return handleResponse(res);
 };
 
 export const createRoom = async (hotelId, roomData) => {
   if (USE_MOCK) { await delay(400); return { id: Date.now(), hotelId, ...roomData }; }
-  const res = await fetch(`${BASE_URL}/hotels/${hotelId}/rooms`, {
+  const res = await fetch(`${BASE_URL}/rooms/hotel/${hotelId}`, {
     method: 'POST', headers: authHeader(), body: JSON.stringify(roomData)
   });
-  if (!res.ok) throw new Error((await res.json()).error);
-  return res.json();
+  return handleResponse(res);
 };
 
 // ── BOOKINGS ─────────────────────────────────────────────────────────
@@ -156,8 +177,7 @@ export const createBooking = async (roomId, checkIn, checkOut) => {
     headers: authHeader(),
     body: JSON.stringify({ roomId, checkIn, checkOut })
   });
-  if (!res.ok) throw new Error((await res.json()).error);
-  return res.json();
+  return handleResponse(res);
 };
 
 export const getMyBookings = async () => {
@@ -166,8 +186,7 @@ export const getMyBookings = async () => {
     return mockData.mockBookings;
   }
   const res = await fetch(`${BASE_URL}/bookings/my`, { headers: authHeader() });
-  if (!res.ok) throw new Error('Failed to fetch bookings');
-  return res.json();
+  return handleResponse(res);
 };
 
 export const cancelBooking = async (id) => {
@@ -178,15 +197,13 @@ export const cancelBooking = async (id) => {
   const res = await fetch(`${BASE_URL}/bookings/${id}/cancel`, {
     method: 'PUT', headers: authHeader()
   });
-  if (!res.ok) throw new Error((await res.json()).error);
-  return res.json();
+  return handleResponse(res);
 };
 
 export const getAllBookings = async () => {
   if (USE_MOCK) { await delay(400); return mockData.mockBookings; }
   const res = await fetch(`${BASE_URL}/bookings`, { headers: authHeader() });
-  if (!res.ok) throw new Error('Failed to fetch bookings');
-  return res.json();
+  return handleResponse(res);
 };
 
 // ── USERS ────────────────────────────────────────────────────────────
@@ -197,8 +214,7 @@ export const getMyProfile = async () => {
     return mockData.mockUsers[0];
   }
   const res = await fetch(`${BASE_URL}/users/me`, { headers: authHeader() });
-  if (!res.ok) throw new Error('Failed to fetch profile');
-  return res.json();
+  return handleResponse(res);
 };
 
 export const updateProfile = async (name) => {
@@ -209,9 +225,5 @@ export const updateProfile = async (name) => {
   const res = await fetch(`${BASE_URL}/users/me`, {
     method: 'PUT', headers: authHeader(), body: JSON.stringify({ name })
   });
-  if (!res.ok) throw new Error((await res.json()).error);
-  return res.json();
+  return handleResponse(res);
 };
-
-// helper
-const delay = (ms) => new Promise(res => setTimeout(res, ms));

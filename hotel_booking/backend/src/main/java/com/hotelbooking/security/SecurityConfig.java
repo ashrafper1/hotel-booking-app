@@ -34,12 +34,14 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+            .cors(org.springframework.security.config.Customizer.withDefaults())
             .csrf(AbstractHttpConfigurer::disable)
             .authorizeHttpRequests(auth -> auth
                 // Public endpoints
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/hotels/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/rooms/**").permitAll()
+                .requestMatchers("/uploads/**").permitAll()
                 // Admin-only endpoints
                 .requestMatchers(HttpMethod.POST, "/api/hotels/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/hotels/**").hasRole("ADMIN")
