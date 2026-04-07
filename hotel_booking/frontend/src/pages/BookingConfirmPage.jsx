@@ -31,15 +31,15 @@ const BookingConfirmPage = () => {
               </div>
               <div className="flex justify-between items-center border-b border-base-300 pb-2">
                 <span className="text-base-content/60 font-medium">Room Type</span>
-                <span className="font-bold">{booking.room?.type}</span>
+                <span className="font-bold">{booking.room?.roomType}</span>
               </div>
               <div className="flex justify-between items-center border-b border-base-300 pb-2">
                 <span className="text-base-content/60 font-medium">Check-in</span>
-                <span className="font-bold">{booking.checkIn}</span>
+                <span className="font-bold">{booking.checkInDate}</span>
               </div>
               <div className="flex justify-between items-center border-b border-base-300 pb-2">
                 <span className="text-base-content/60 font-medium">Check-out</span>
-                <span className="font-bold">{booking.checkOut}</span>
+                <span className="font-bold">{booking.checkOutDate}</span>
               </div>
               <div className="flex justify-between items-center pt-2">
                 <span className="text-base-content font-bold text-lg">Total Paid</span>

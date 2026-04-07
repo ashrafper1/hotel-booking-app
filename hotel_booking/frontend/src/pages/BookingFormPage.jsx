@@ -1,19 +1,37 @@
-import React, { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { createBooking } from '../services/api.js';
+import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { createBooking, getRoomById } from '../services/api.js';
 
 const BookingFormPage = () => {
   const { state } = useLocation();
+  const { roomId } = useParams();
   const navigate = useNavigate();
-  const room = state?.room;
+  const [room, setRoom] = useState(state?.room || null);
+  const [hotelName, setHotelName] = useState(state?.hotelName || '');
 
   const today = new Date().toISOString().split('T')[0];
   const [checkIn, setCheckIn] = useState('');
   const [checkOut, setCheckOut] = useState('');
   const [loading, setLoading] = useState(false);
+  const [fetching, setFetching] = useState(!room);
   const [error, setError] = useState('');
 
-  if (!room) {
+  useEffect(() => {
+    if (!room && roomId) {
+      setFetching(true);
+      getRoomById(roomId)
+        .then(data => {
+            setRoom(data);
+            if (data.hotel) setHotelName(data.hotel.name);
+        })
+        .catch(err => setError('Could not load room details: ' + err.message))
+        .finally(() => setFetching(false));
+    }
+  }, [roomId, room]);
+
+  if (fetching) return <div className="container mx-auto px-4 py-20 text-center"><span className="loading loading-spinner loading-lg text-primary"></span><p className="mt-4 text-base-content/60 font-medium tracking-wide">Securing your room details...</p></div>;
+
+  if (!room && !fetching) {
     navigate('/hotels');
     return null;
   }
@@ -21,7 +39,7 @@ const BookingFormPage = () => {
   const nights = checkIn && checkOut
     ? Math.max(0, Math.ceil((new Date(checkOut) - new Date(checkIn)) / (1000 * 60 * 60 * 24)))
     : 0;
-  const total = nights * room.pricePerNight;
+  const total = nights * (room.price || 0);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -97,17 +115,17 @@ const BookingFormPage = () => {
               </h3>
               
               <div className="py-2 space-y-4 text-sm font-medium">
-                <div className="flex justify-between">
-                  <span className="text-base-content/60">Hotel</span>
-                  <span className="text-right max-w-[60%]">{room.hotel?.name || 'N/A'}</span>
-                </div>
+                <div className="flex justify-between items-center py-2 border-b border-base-200">
+                <span className="text-base-content/60 text-sm">Hotel</span>
+                <span className="font-bold text-sm">{state?.hotelName || room?.hotel?.name || "N/A"}</span>
+              </div>
                 <div className="flex justify-between">
                   <span className="text-base-content/60">Room Type</span>
-                  <span className="text-right">{room.type}</span>
+                  <span className="text-right">{room.roomType}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-base-content/60">Price/Night</span>
-                  <span className="text-right">₹{room.pricePerNight?.toLocaleString()}</span>
+                  <span className="text-right">₹{room.price?.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-base-content/60">Nights</span>

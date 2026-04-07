@@ -52,6 +52,8 @@ public class HotelService {
         hotel.setAddress(hotelDetails.getAddress());
         hotel.setDescription(hotelDetails.getDescription());
         hotel.setRating(hotelDetails.getRating());
+        hotel.setCheckInTime(hotelDetails.getCheckInTime());
+        hotel.setCheckOutTime(hotelDetails.getCheckOutTime());
         hotel.setAmenities(hotelDetails.getAmenities());
         return hotelRepository.save(hotel);
     }

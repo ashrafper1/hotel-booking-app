@@ -34,7 +34,7 @@ function App() {
           <Route path="/rooms/:id" element={<RoomDetailPage />} />
 
           {/* Protected — login required */}
-          <Route path="/booking" element={
+          <Route path="/booking/:roomId" element={
             <ProtectedRoute><BookingFormPage /></ProtectedRoute>
           } />
           <Route path="/booking/confirm" element={

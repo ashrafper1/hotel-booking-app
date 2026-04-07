@@ -17,8 +17,10 @@ const LoginPage = () => {
     setLoading(true);
     try {
       const data = await login(email, password);
-      loginUser({ id: data.userId, name: data.name, role: data.role, email }, data.token);
-      if (data.role === 'ADMIN') {
+      // Data from API is { token: "...", user: { id: 1, email: "...", ... } }
+      const userObj = data.user || { id: data.userId, name: data.name, role: data.role, email };
+      loginUser(userObj, data.token);
+      if (userObj.role === 'ADMIN') {
         navigate('/admin');
       } else {
         navigate('/');

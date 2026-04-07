@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { getHotels } from '../services/api.js';
+import HotelCard from '../components/HotelCard.jsx';
 
 const CITIES = [
   { name: 'Mumbai', emoji: '🌊' },
@@ -15,7 +17,27 @@ const HomePage = () => {
   const [checkIn, setCheckIn] = useState('');
   const [checkOut, setCheckOut] = useState('');
   const [guests, setGuests] = useState(1);
+  const [recentHotels, setRecentHotels] = useState([]);
+  const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchRecent = async () => {
+      try {
+        const data = await getHotels();
+        // Sort by ID descending to get most recent
+        if (Array.isArray(data)) {
+          const sorted = [...data].sort((a, b) => b.id - a.id).slice(0, 4);
+          setRecentHotels(sorted);
+        }
+      } catch (err) {
+        console.error('Failed to fetch recent hotels:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchRecent();
+  }, []);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -93,6 +115,30 @@ const HomePage = () => {
             ))}
           </div>
         </div>
+
+        {/* Recently Added Section */}
+        {!loading && recentHotels.length > 0 && (
+          <div className="mb-20">
+            <div className="flex justify-between items-end mb-10">
+              <div className="text-center md:text-left">
+                <h2 className="text-3xl font-bold text-base-content mb-2">Recently Added</h2>
+                <p className="text-base-content/60">Be the first to stay at our newest properties</p>
+              </div>
+              <button 
+                onClick={() => navigate('/hotels')}
+                className="btn btn-ghost text-primary hover:bg-primary/10 transition-colors hidden md:flex items-center gap-2"
+              >
+                View all hotels
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+              </button>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {recentHotels.map((hotel, index) => (
+                <HotelCard key={hotel.id} hotel={hotel} index={index} />
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Features */}
         <div className="grid md:grid-cols-3 gap-8 py-10 border-t border-base-200">

@@ -19,7 +19,7 @@ public class UserController {
 
     private final UserService userService;
 
-    @GetMapping("/profile")
+    @GetMapping("/me")
     public ResponseEntity<ApiResponse<User>> getProfile(
             @AuthenticationPrincipal UserDetails userDetails) {
         User user = userService.getUserByEmail(userDetails.getUsername());
@@ -27,7 +27,7 @@ public class UserController {
         return ResponseEntity.ok(ApiResponse.success("Profile retrieved successfully", user));
     }
 
-    @PutMapping("/profile")
+    @PutMapping("/me")
     public ResponseEntity<ApiResponse<User>> updateProfile(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody User updatedUser) {

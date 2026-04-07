@@ -57,9 +57,9 @@ const MyBookingsPage = () => {
                   </div>
                   
                   <div className="flex items-center text-sm font-medium text-base-content/70 gap-2">
-                    <span className="badge badge-accent badge-outline font-bold bg-accent/10">{b.room?.type}</span>
+                    <span className="badge badge-accent badge-outline font-bold bg-accent/10">{b.room?.roomType}</span>
                     <span className="opacity-50">•</span>
-                    <span>{b.checkIn} <span className="opacity-50">to</span> {b.checkOut}</span>
+                    <span>{b.checkInDate} <span className="opacity-50">to</span> {b.checkOutDate}</span>
                   </div>
                 </div>
                 

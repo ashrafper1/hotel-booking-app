@@ -2,6 +2,7 @@ com/hotelbooking/dto/BookingRequest.class
 com/hotelbooking/service/BookingService.class
 com/hotelbooking/dto/LoginRequest.class
 com/hotelbooking/repository/HotelRepository.class
+com/hotelbooking/controller/DebugController.class
 com/hotelbooking/model/User$UserBuilder.class
 com/hotelbooking/exception/GlobalExceptionHandler.class
 com/hotelbooking/controller/BookingController.class

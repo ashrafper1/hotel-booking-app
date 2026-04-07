@@ -30,7 +30,7 @@ const HotelDetailPage = () => {
   if (loading) return <LoadingSpinner text="Loading hotel details..." />;
   if (error) return <div className="container mx-auto px-4 py-8"><div className="alert alert-error">{error}</div></div>;
 
-  const amenitiesList = hotel.amenities ? hotel.amenities.split(',') : [];
+  const amenitiesList = Array.isArray(hotel.amenities) ? hotel.amenities : (hotel.amenities ? hotel.amenities.split(',') : []);
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-5xl">
@@ -41,7 +41,15 @@ const HotelDetailPage = () => {
       
       {/* Hero section */}
       <div className="w-full h-64 md:h-96 rounded-3xl bg-primary/10 mb-8 relative overflow-hidden flex items-center justify-center border border-base-200 shadow-sm">
-        <span className="text-9xl font-black text-primary opacity-20 uppercase">{hotel.name.charAt(0)}</span>
+        {hotel.images && hotel.images.length > 0 ? (
+          <img 
+            src={`http://localhost:8080${hotel.images[0].imageUrl}`} 
+            alt={hotel.name} 
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <span className="text-9xl font-black text-primary opacity-20 uppercase">{hotel.name.charAt(0)}</span>
+        )}
       </div>
       
       <div className="grid lg:grid-cols-3 gap-8">
@@ -51,7 +59,7 @@ const HotelDetailPage = () => {
               <h1 className="text-3xl md:text-4xl font-bold text-base-content mb-2">{hotel.name}</h1>
               <div className="flex items-center text-base-content/70 font-medium">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 mr-1 text-primary"><path fillRule="evenodd" d="M9.69 18.933l.003.001C9.89 19.02 10 19 10 19s.11.02.308-.066l.002-.001.006-.003.018-.008a5.741 5.741 0 00.281-.14c.186-.096.446-.24.757-.433.62-.384 1.445-.966 2.274-1.765C15.302 14.988 17 12.493 17 9A7 7 0 103 9c0 3.492 1.698 5.988 3.355 7.584a13.731 13.731 0 002.273 1.765 11.842 11.842 0 00.976.544l.062.029.018.008.006.003zM10 11.25a2.25 2.25 0 100-4.5 2.25 2.25 0 000 4.5z" clipRule="evenodd" /></svg>
-                {hotel.location}
+                {hotel.city}, {hotel.address}
               </div>
             </div>
             <div className="badge badge-warning badge-lg gap-1 font-bold p-4 shadow-sm">
@@ -74,6 +82,24 @@ const HotelDetailPage = () => {
               ))}
             </div>
           </div>
+
+          {hotel.images && hotel.images.length > 1 && (
+            <div>
+              <h3 className="text-xl font-bold mb-3 border-b border-base-200 pb-2">Gallery</h3>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {hotel.images.map((img, i) => (
+                  <div key={i} className="aspect-square rounded-2xl overflow-hidden border border-base-200 hover:shadow-lg transition-all cursor-pointer">
+                    <img 
+                      src={`http://localhost:8080${img.imageUrl}`} 
+                      alt={`Gallery ${i}`} 
+                      className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                      onClick={() => window.open(`http://localhost:8080${img.imageUrl}`, '_blank')}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
         
         <div className="lg:col-span-1">
@@ -100,7 +126,7 @@ const HotelDetailPage = () => {
           </div>
         ) : (
           <div className="grid md:grid-cols-2 gap-4">
-            {rooms.map(room => <RoomCard key={room.id} room={room} hotelId={id} />)}
+            {rooms.map(room => <RoomCard key={room.id} room={{...room, hotelName: hotel.name}} hotelId={id} />)}
           </div>
         )}
       </div>

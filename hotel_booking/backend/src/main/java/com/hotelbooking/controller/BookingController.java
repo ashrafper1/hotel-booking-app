@@ -38,7 +38,7 @@ public class BookingController {
         return ResponseEntity.ok(ApiResponse.success("Booking cancelled successfully", booking));
     }
 
-    @GetMapping("/my-bookings")
+    @GetMapping("/my")
     public ResponseEntity<ApiResponse<List<Booking>>> getMyBookings(
             @AuthenticationPrincipal UserDetails userDetails) {
         List<Booking> bookings = bookingService.getBookingsByUser(userDetails.getUsername());

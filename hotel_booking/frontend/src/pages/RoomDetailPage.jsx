@@ -16,7 +16,7 @@ const RoomDetailPage = () => {
   if (loading) return <LoadingSpinner />;
   if (!room) return <div className="container mx-auto px-4 py-8"><div className="alert alert-error">Room not found.</div></div>;
 
-  const amenitiesList = room.amenities ? room.amenities.split(',') : [];
+  const amenitiesList = Array.isArray(room.amenities) ? room.amenities : (room.amenities ? room.amenities.split(',') : []);
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-3xl min-h-[70vh]">
@@ -27,29 +27,29 @@ const RoomDetailPage = () => {
 
       <div className="card bg-base-100 shadow-xl border border-base-200 overflow-hidden">
         <div className="h-48 bg-primary/10 flex items-center justify-center border-b border-base-200">
-           <span className="text-6xl uppercase opacity-20 font-black">{room.type}</span>
+           <span className="text-6xl uppercase opacity-20 font-black">{room.roomType?.charAt(0)}</span>
         </div>
         
         <div className="card-body p-6 md:p-8">
           <div className="flex flex-col md:flex-row justify-between items-start mb-6 gap-4 border-b border-base-200 pb-6">
             <div>
               <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-3xl font-black text-base-content">{room.type}</h1>
-                <div className={`badge font-bold py-3 px-3 uppercase text-[10px] tracking-widest ${room.isAvailable ? 'badge-success text-success-content' : 'badge-error text-error-content'}`}>
-                  {room.isAvailable ? 'Available' : 'Not Available'}
+                <h1 className="text-3xl font-black text-base-content">{room.roomType}</h1>
+                <div className={`badge font-bold py-3 px-3 uppercase text-[10px] tracking-widest ${room.availability ? 'badge-success text-success-content' : 'badge-error text-error-content'}`}>
+                  {room.availability ? 'Available' : 'Not Available'}
                 </div>
               </div>
               
               {room.hotel && (
                 <div className="text-base-content/70 font-medium flex items-center gap-1">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-primary"><path fillRule="evenodd" d="M9.69 18.933l.003.001C9.89 19.02 10 19 10 19s.11.02.308-.066l.002-.001.006-.003.018-.008a5.741 5.741 0 00.281-.14c.186-.096.446-.24.757-.433.62-.384 1.445-.966 2.274-1.765C15.302 14.988 17 12.493 17 9A7 7 0 103 9c0 3.492 1.698 5.988 3.355 7.584a13.731 13.731 0 002.273 1.765 11.842 11.842 0 00.976.544l.062.029.018.008.006.003zM10 11.25a2.25 2.25 0 100-4.5 2.25 2.25 0 000 4.5z" clipRule="evenodd" /></svg>
-                  {room.hotel.name}, {room.hotel?.location}
+                  {room.hotel.name}, {room.hotel?.city}
                 </div>
               )}
             </div>
             
             <div className="text-right bg-base-200 px-6 py-4 rounded-2xl w-full md:w-auto border border-base-300">
-              <div className="text-3xl font-black text-primary">₹{room.pricePerNight?.toLocaleString()}</div>
+              <div className="text-3xl font-black text-primary">₹{room.price?.toLocaleString()}</div>
               <div className="text-sm font-bold text-base-content/50 uppercase tracking-widest mt-1">per night</div>
             </div>
           </div>
@@ -57,7 +57,7 @@ const RoomDetailPage = () => {
           <div className="grid grid-cols-2 gap-4 mb-8 bg-base-200 p-4 rounded-xl border border-base-300">
             <div className="flex flex-col">
               <span className="text-xs uppercase font-bold text-base-content/50 mb-1">Room Type</span>
-              <span className="font-semibold">{room.type}</span>
+              <span className="font-semibold">{room.roomType}</span>
             </div>
             <div className="flex flex-col">
               <span className="text-xs uppercase font-bold text-base-content/50 mb-1">Max Guests</span>
@@ -83,10 +83,10 @@ const RoomDetailPage = () => {
           <div className="card-actions">
             <button
               className="btn btn-primary w-full btn-lg shadow-md hover:-translate-y-0.5 transition-all"
-              disabled={!room.isAvailable}
-              onClick={() => navigate('/booking', { state: { room } })}
+              disabled={!room.availability}
+              onClick={() => navigate(`/booking/${room.id}`, { state: { room, hotelName: room.hotel?.name } })}
             >
-              {room.isAvailable ? 'Book This Room' : 'Room Not Available'}
+              {room.availability ? 'Book This Room' : 'Room Not Available'}
             </button>
           </div>
         </div>

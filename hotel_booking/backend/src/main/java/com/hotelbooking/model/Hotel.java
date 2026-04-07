@@ -1,5 +1,6 @@
 package com.hotelbooking.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
@@ -41,12 +42,19 @@ public class Hotel {
     @DecimalMax(value = "5.0", message = "Rating must not exceed 5")
     private Double rating;
 
+    @Column(name = "check_in_time")
+    private String checkInTime;
+
+    @Column(name = "check_out_time")
+    private String checkOutTime;
+
     @ElementCollection
     @CollectionTable(name = "hotel_amenities", joinColumns = @JoinColumn(name = "hotel_id"))
     @Column(name = "amenity")
     private List<String> amenities;
 
     @OneToMany(mappedBy = "hotel", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<Room> rooms;
 
     @OneToMany(mappedBy = "hotel", cascade = CascadeType.ALL, orphanRemoval = true)

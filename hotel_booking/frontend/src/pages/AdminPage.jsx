@@ -42,7 +42,7 @@ const AdminPage = () => {
   const [hotels, setHotels] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [newHotel, setNewHotel] = useState({ name: '', city: '', address: '', description: '', amenities: '', rating: 4.0, files: [] });
+  const [newHotel, setNewHotel] = useState({ name: '', city: '', address: '', description: '', amenities: '', rating: 4.0, checkInTime: '14:00', checkOutTime: '11:00', files: [] });
   const [msg, setMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   
@@ -84,6 +84,8 @@ const AdminPage = () => {
         address: newHotel.address,
         description: newHotel.description,
         rating: parseFloat(newHotel.rating),
+        checkInTime: newHotel.checkInTime,
+        checkOutTime: newHotel.checkOutTime,
         amenities: newHotel.amenities ? newHotel.amenities.split(',').map(s => s.trim()).filter(Boolean) : []
       };
       
@@ -94,7 +96,7 @@ const AdminPage = () => {
       }
       
       setHotels([...hotels, h]);
-      setNewHotel({ name: '', city: '', address: '', description: '', amenities: '', rating: 4.0, files: [] });
+      setNewHotel({ name: '', city: '', address: '', description: '', amenities: '', rating: 4.0, checkInTime: '14:00', checkOutTime: '11:00', files: [] });
       setMsg('Hotel added successfully!');
       setActiveMenu('overview');
       setTimeout(() => setMsg(''), 3000);
@@ -331,6 +333,16 @@ const AdminPage = () => {
           <div className="form-control">
             <label className="label py-1"><span className="label-text font-bold text-slate-700">City</span></label>
             <input className="input input-bordered focus:input-primary bg-white text-slate-900 w-full" placeholder="Mumbai" value={newHotel.city} onChange={e => setNewHotel({...newHotel, city: e.target.value})} required />
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="form-control hover-focus-ring group">
+            <label className="label py-1"><span className="label-text font-bold text-slate-700">Check-In Time</span></label>
+            <input type="time" value={newHotel.checkInTime} onChange={e => setNewHotel({...newHotel, checkInTime: e.target.value})} className="input input-bordered focus:input-primary bg-white text-slate-900 w-full font-medium" />
+          </div>
+          <div className="form-control hover-focus-ring group">
+            <label className="label py-1"><span className="label-text font-bold text-slate-700">Check-Out Time</span></label>
+            <input type="time" value={newHotel.checkOutTime} onChange={e => setNewHotel({...newHotel, checkOutTime: e.target.value})} className="input input-bordered focus:input-primary bg-white text-slate-900 w-full font-medium" />
           </div>
         </div>
         <div className="form-control">

@@ -14,7 +14,14 @@ const delay = (ms) => new Promise(res => setTimeout(res, ms));
 
 const handleResponse = async (res) => {
   const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(json.error || json.message || "Request failed");
+  if (!res.ok) {
+    let errorMsg = json.message || "Request failed";
+    if (json.data && typeof json.data === 'object' && !Array.isArray(json.data)) {
+      const details = Object.entries(json.data).map(([field, msg]) => `${field}: ${msg}`).join(', ');
+      if (details) errorMsg += ` (${details})`;
+    }
+    throw new Error(errorMsg);
+  }
   return json.data !== undefined ? json.data : json;
 };
 
@@ -56,7 +63,8 @@ export const getHotels = async (location = '') => {
     if (!location) return mockData.mockHotels;
     return mockData.mockHotels.filter(h => h.location.toLowerCase().includes(location.toLowerCase()));
   }
-  const res = await fetch(`${BASE_URL}/hotels${location ? `?location=${location}` : ''}`); // The controller search allows ?city= or ?name=, but just hitting /hotels is fine.
+  const url = location ? `${BASE_URL}/hotels/search?city=${encodeURIComponent(location)}` : `${BASE_URL}/hotels`;
+  const res = await fetch(url);
   return handleResponse(res);
 };
 
@@ -175,7 +183,7 @@ export const createBooking = async (roomId, checkIn, checkOut) => {
   const res = await fetch(`${BASE_URL}/bookings`, {
     method: 'POST',
     headers: authHeader(),
-    body: JSON.stringify({ roomId, checkIn, checkOut })
+    body: JSON.stringify({ roomId, checkInDate: checkIn, checkOutDate: checkOut })
   });
   return handleResponse(res);
 };

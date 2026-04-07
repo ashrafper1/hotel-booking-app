@@ -28,6 +28,7 @@
 /Users/shaikmastan/Downloads/BWHC/spring/hotle_booking/hotel_booking/backend/src/main/java/com/hotelbooking/model/Hotel.java
 /Users/shaikmastan/Downloads/BWHC/spring/hotle_booking/hotel_booking/backend/src/main/java/com/hotelbooking/config/WebConfig.java
 /Users/shaikmastan/Downloads/BWHC/spring/hotle_booking/hotel_booking/backend/src/main/java/com/hotelbooking/repository/HotelRepository.java
+/Users/shaikmastan/Downloads/BWHC/spring/hotle_booking/hotel_booking/backend/src/main/java/com/hotelbooking/controller/DebugController.java
 /Users/shaikmastan/Downloads/BWHC/spring/hotle_booking/hotel_booking/backend/src/main/java/com/hotelbooking/security/CustomUserDetailsService.java
 /Users/shaikmastan/Downloads/BWHC/spring/hotle_booking/hotel_booking/backend/src/main/java/com/hotelbooking/controller/UserController.java
 /Users/shaikmastan/Downloads/BWHC/spring/hotle_booking/hotel_booking/backend/src/main/java/com/hotelbooking/service/UserService.java
