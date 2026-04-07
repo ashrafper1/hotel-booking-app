@@ -1,0 +1,64 @@
+.profile-card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  padding: 48px;
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-mid));
+  color: white;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 0 6px 20px rgba(196, 92, 58, 0.3);
+}
+
+.profile-card h2 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.role-badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.role-user { background: var(--accent-light); color: var(--accent); }
+.role-admin { background: #FEF9E7; color: #B7770D; }
+
+.profile-form { text-align: left; margin-top: 32px; }
+
+.logout-full-btn {
+  width: 100%;
+  margin-top: 16px;
+  background: transparent;
+  border: 1.5px solid #FECACA;
+  color: #DC2626;
+  padding: 12px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  transition: var(--transition);
+  font-family: var(--font-sans);
+}
+
+.logout-full-btn:hover { background: #FEF2F2; border-color: #DC2626; }

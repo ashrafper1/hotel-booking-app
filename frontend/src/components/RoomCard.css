@@ -1,0 +1,54 @@
+.room-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  transition: var(--transition);
+}
+
+.room-card:hover { border-color: var(--accent-mid); box-shadow: var(--shadow-md); }
+
+.room-card-unavailable { opacity: 0.6; }
+
+.room-card-left { flex: 1; }
+
+.room-type-pill {
+  display: inline-block;
+  background: var(--text-1);
+  color: white;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.room-capacity { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+
+.room-amenities-list { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.room-card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 130px;
+}
+
+.room-price-block { text-align: right; }
+
+.room-price {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.room-price-label { font-size: 12px; color: var(--text-3); }
